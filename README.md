@@ -250,7 +250,8 @@ pyagenthound test ./tests
 ## Known issues and deferred work
 
 **Blocked / failed:**
-- PyPI publication, OTel ingestion, cloud LLM explanations, multi-hop chains.
+- Cloud LLM explanations, multi-hop chains. (PyPI publication and OTLP/OpenInference
+  ingestion have since shipped: `pyagenthound` 0.2.0 is on PyPI.)
 
 **Rejected / deferred:**
 - Hosted observability UI; integrate with OTel/Langfuse/Phoenix.
