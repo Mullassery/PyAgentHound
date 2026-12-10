@@ -1,6 +1,6 @@
 # Production Readiness Assessment: PyAgentHound
 
-**Repository:** /Users/georgimullassery/Desktop/Projects/PyAgentHound
+**Repository:** https://github.com/Mullassery/PyAgentHound
 **Assessment Date:** 2026-10-27T06:21:13Z
 **Assessment Type:** Read-only audit (no source code modifications)
 
