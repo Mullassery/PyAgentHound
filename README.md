@@ -270,6 +270,56 @@ mypy pyagenthound
 pytest -q
 ```
 
+## Part of LLM Tooling & Intelligence
+
+PyAgentHound is one of ten tools in the [LLM Tooling & Intelligence](https://github.com/Mullassery#llm-tooling--intelligence) family. Each tool runs on its own and owns one job. Shared contracts between them are being added; this section says plainly which connections exist today and which are planned.
+
+| Layer | Repo | Owns |
+|---|---|---|
+| Core infrastructure | [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc) | Token counts, the price list, usage reconciliation |
+|  | [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) | Routing model calls across hosted and local providers |
+|  | [OpenAnchor](https://github.com/Mullassery/OpenAnchor) | Attributing token usage and cost inside your app |
+|  | [PyStreamAI](https://github.com/Mullassery/PyStreamAI) | Serving and deploying your own models |
+| Context engineering | [PyContextFold](https://github.com/Mullassery/PyContextFold) | Folding content to fit a token budget, with loss labels |
+|  | [PyStreamMCP](https://github.com/Mullassery/PyStreamMCP) | Query planning and source discovery for agents |
+|  | [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) | Turning PDFs into token-budgeted chunks |
+| RAG intelligence | [PyVectorHound](https://github.com/Mullassery/PyVectorHound) | Why retrieval is weak |
+| Agent observability | **PyAgentHound** (this repo) | Why an agent run failed |
+| Applied AI | [PyInterviewBot](https://github.com/Mullassery/PyInterviewBot) | Voice AI interviews on local models |
+
+### What this repo owns
+
+**Owns**
+
+- Storing per-run agent traces and building the causal graph
+- Failure rules, ranked root causes, baseline diffs, replay and trace-based regression tests
+
+**Does not own** (and who does)
+
+- Computing cost: [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc); it reads `llm-usage.v1`
+- Spend reports: [OpenAnchor](https://github.com/Mullassery/OpenAnchor)
+- Judging retrieval quality: [PyVectorHound](https://github.com/Mullassery/PyVectorHound)
+- Emitting telemetry for other tools: each tool emits its own spans
+
+Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
+
+### Works with today
+
+- The OTLP ingest reads OpenTelemetry GenAI (`gen_ai.*`) and OpenInference (`llm.*`) attributes, so spans from [OpenAnchor](https://github.com/Mullassery/OpenAnchor) or any OTel-instrumented app can be loaded. The OpenAnchor hand-off has not been tested end to end.
+- [PyContextFold](https://github.com/Mullassery/PyContextFold) has an optional benchmark adapter (`pycontextfold[agents]`).
+
+### Planned family integrations
+
+- Read `llm-usage.v1` to show cost per trace and per failing step.
+
+### Privacy, PII and consent
+
+- **Today PyAgentHound stores full prompts and completions in SQLite, with no redaction, no retention limit and no per-person deletion.** Do not point it at production traffic that contains personal data until this is fixed.
+- Planned: store a hash and length by default and the text only by opt-in, redacting with the shared PII component; a retention window with a `prune` command; and a [PyDSR](https://github.com/Mullassery/PyDSR) connector that exports or erases one person's traces.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+
+[Browse all projects →](https://github.com/Mullassery)
+
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE).
