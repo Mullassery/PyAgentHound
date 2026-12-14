@@ -300,6 +300,7 @@ PyAgentHound is one of ten tools in the [LLM Tooling & Intelligence](https://git
 - Spend reports: [OpenAnchor](https://github.com/Mullassery/OpenAnchor)
 - Judging retrieval quality: [PyVectorHound](https://github.com/Mullassery/PyVectorHound)
 - Emitting telemetry for other tools: each tool emits its own spans
+- PII detection and redaction: [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore)
 
 Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
 
@@ -315,8 +316,8 @@ Where this repo's code still overlaps another tool's job, the owner's version is
 ### Privacy, PII and consent
 
 - **Today PyAgentHound stores full prompts and completions in SQLite, with no redaction, no retention limit and no per-person deletion.** Do not point it at production traffic that contains personal data until this is fixed.
-- Planned: store a hash and length by default and the text only by opt-in, redacting with the shared PII component; a retention window with a `prune` command; and a [PyDSR](https://github.com/Mullassery/PyDSR) connector that exports or erases one person's traces.
-- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+- Planned: store a hash and length by default and the text only by opt-in, redacting with [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore); a retention window with a `prune` command; and a [PyDSR](https://github.com/Mullassery/PyDSR) connector that exports or erases one person's traces.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (PII detection and redaction, records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
 
 [Browse all projects →](https://github.com/Mullassery)
 
