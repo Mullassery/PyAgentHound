@@ -2,10 +2,19 @@
 
 Evidence-based debugging and root-cause analysis for AI agents and LLM applications — trace, analyze, replay, and explain why a run produced its result.
 
-[![CI](../PyAgentHound/actions/workflows/ci.yml/badge.svg)](../PyAgentHound/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/pyagenthound.svg)](https://pypi.org/project/pyagenthound/)
+<!-- badges:start -->
+[![PyPI Version](https://img.shields.io/pypi/v/pyagenthound?logo=pypi&logoColor=white)](https://pypi.org/project/pyagenthound/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pyagenthound?label=downloads%2Fmonth&logo=pypi&logoColor=white)](https://pypistats.org/packages/pyagenthound)
+[![Python Versions](https://img.shields.io/pypi/pyversions/pyagenthound?logo=python&logoColor=white)](https://pypi.org/project/pyagenthound/)
+[![License](https://img.shields.io/github/license/Mullassery/PyAgentHound)](https://github.com/Mullassery/PyAgentHound/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/PyAgentHound/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/PyAgentHound/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/PyAgentHound?style=social)](https://github.com/Mullassery/PyAgentHound/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/PyAgentHound?style=social)](https://github.com/Mullassery/PyAgentHound/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/PyAgentHound)](https://github.com/Mullassery/PyAgentHound/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/PyAgentHound)](https://github.com/Mullassery/PyAgentHound/issues)
+<!-- badges:end -->
 
 > **Status: Phase 1–9 MVP (Pre-Alpha).** Trace capture, storage, inspection, a
 > queryable execution graph, a deterministic rule engine (5 built-in rules),
