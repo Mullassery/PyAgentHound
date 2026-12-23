@@ -131,6 +131,21 @@ chains) is documented rather than stubbed. See
 [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md) for the current built-vs-planned line and
 [docs/architecture.md](docs/architecture.md) for the full design.
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Recording runs, the graph and the five rules | **Well** | 138 tests | No known gap |
+| Ranking causes, comparing with earlier runs | **Well** | Unit tests with recorded runs | Large numbers of runs |
+| Replay | **Well** | Changes a recorded run and applies the rules again; unsafe steps are refused | It never runs the agent again, so it cannot show what the agent would do |
+| OpenTelemetry import, Inspect AI | **Partly** | Unit tests with example files | A live collector |
+| Web interface | **Partly** | Its pages, with a test client | In a browser |
+| Explanations by a language model | **Partly** | A stand-in, and one test with a real Ollama model | That test fails, instead of being skipped, when Ollama runs without the model |
+
+Last checked: 2026-12-23.
+
 ## Inspect AI evaluation interop
 
 Turn recorded traces into Inspect AI samples and run an Inspect task:
