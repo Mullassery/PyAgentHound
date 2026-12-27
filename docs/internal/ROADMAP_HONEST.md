@@ -1,6 +1,6 @@
 # PyAgentHound — Honest Status
 
-**Current Version:** unreleased, Phase 9 (pre-0.1.0)
+**Current Version:** 0.2.0 (on PyPI)
 **Last Updated:** 2026-09-29
 
 This file exists to say plainly what's built-and-verified, what's not built yet, and
@@ -164,8 +164,8 @@ a stable shape, but zero implementation exists:
   configurable settings to expose).
 - Authentication on the web UI (same as the API — `pyagenthound serve` is meant for
   localhost).
-- OpenTelemetry SDK ingestion adapter — the domain model is OTel-*compatible* in
-  shape, but nothing consumes real OTel traces yet.
+- A test against a live OpenTelemetry collector. OTLP ingestion (GenAI and
+  OpenInference attributes) has shipped, but is only tested with example files.
 - MCP integration, LangChain/LangGraph framework adapters.
 - Redaction / PII scrubbing / configurable capture modes (metadata-only, hashed).
   Treat everything captured today as unredacted and sensitive.
