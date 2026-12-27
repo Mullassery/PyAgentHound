@@ -125,7 +125,7 @@ optional local Ollama model can narrate findings. No cloud dependency.
 
 ## Project status
 
-**Pre-Alpha (v0.1.0).** Phases 1–9 are implemented and tested end to end. What's
+**Pre-Alpha (v0.2.0).** Phases 1–9 are implemented and tested end to end. What's
 still missing (cloud LLM providers for the explanation layer, multi-hop failure
 chains) is documented rather than stubbed. See
 [docs/internal/ROADMAP_HONEST.md](docs/internal/ROADMAP_HONEST.md) for the current built-vs-planned line and
